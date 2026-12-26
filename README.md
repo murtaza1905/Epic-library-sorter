@@ -1,4 +1,4 @@
-# Epic Kütüphane Ayırıcı
+# Epic Library Sorter
 
 **English** | [Türkçe](README.tr.md)
 
