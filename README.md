@@ -1,184 +1,199 @@
 # Epic Kütüphane Ayırıcı
 
-Epic Games Store kütüphanendeki oyunları üç gruba ayıran tarayıcı eklentisi:
+**English** | [Türkçe](README.tr.md)
 
-- **Satın aldıklarım**: satın aldığın oyunlar (tam fiyata, indirimde, kuponla ya da ödül bakiyesiyle)
-- **Epic'in bedava verdikleri**: mağazada ücretli olduğu hâlde Epic'in ücretsiz dağıttığı oyunlar
-- **Zaten ücretsiz olanlar**: herkese her zaman ücretsiz olan oyunlar
+A browser extension that sorts the games in your Epic Games Store library into three groups:
 
-Satın aldığın oyun eklentileri (DLC, yükseltme, oyun içi para ve paketler) oyunlara karışmaz; **Satın aldığım eklentiler** adlı ayrı bir sekmede listelenir.
+- **Games I bought**: games you bought (at full price, on sale, with a coupon or with your rewards balance)
+- **Given away by Epic**: games that are sold at a price in the store but that Epic gave away for free
+- **Always free**: games that are free for everyone, all the time
 
-Epic'in kendi kütüphanesinde bu ayrım yok. Eklenti, hesabının satın alma geçmişini okuyup her oyunu sipariş kaydındaki fiyata ve indirime göre yerleştirir; sonucu kapak görselli, aranabilir bir sayfada gösterir.
+Add-ons you bought (DLC, upgrades, in-game currency and packs) are kept apart from the games, on a tab of their own called **Add-ons I bought**.
 
-![Eklentinin sayfası: sekmeler ve kapak görselleri](docs/ekran-goruntusu.png)
+Epic's own library does not make this distinction. The extension reads your account's purchase history, places each game by the price and the discount on its order record, and shows the result on a searchable page with cover art.
 
-*Ekran görüntüsündeki oyunlar örnek veridir.*
+The name is Turkish for "Epic library sorter". The extension's page is available in English and in Turkish.
 
-Chrome ve Edge'de çalışır, Firefox'a da yüklenebilir. Açık kaynaktır (MIT). Epic Games ile bağlantılı değildir.
+![The extension's page: tabs and cover art](docs/screenshot.png)
 
-**Durum:** 1.4.0. Gruplama kuralları gerçek bir hesabın sipariş kayıtlarıyla doğrulandı; eklentinin kendisi Chrome'da, Epic'i taklit eden bir sunucuya karşı uçtan uca test edildi. Hesabında bir sorun görürsen hata kaydı (issue) aç.
+*The games in the screenshot are sample data.*
 
-## Kurulum
+Works in Chrome and Edge, and can be loaded in Firefox. Open source (MIT). Not affiliated with Epic Games.
 
-### Chrome ve Edge
+**Status:** 1.5.0. The grouping rules were checked against the order records of one real account; the extension itself was tested end to end in Chrome, against a server that imitates Epic. If something looks wrong with your account, open an issue.
 
-1. Bu depoyu indir ve zip dosyasını aç. Klasörü kalıcı bir yere koy: eklenti bu klasörden çalışır, klasörü taşır ya da silersen eklenti de gider.
-2. Adres çubuğuna `chrome://extensions` yaz (Edge'de `edge://extensions`).
-3. **Geliştirici modu**nu (Developer mode) aç.
-4. **Paketlenmemiş öğe yükle** (Load unpacked) düğmesine bas ve bu deponun içindeki `extension` klasörünü seç.
-5. Araç çubuğundaki yapboz simgesine basıp eklentiyi sabitle.
+## Installation
 
-Chrome, geliştirici modunda yüklenen eklentiler için açılışta bir uyarı gösterebilir; eklenti çalışmaya devam eder.
+### Chrome and Edge
 
-### Yeni sürüme geçme (Chrome ve Edge)
+1. Download this repository (**Code → Download ZIP**) and unpack the zip file. Put the folder somewhere permanent: the extension runs from this folder, and it goes away if you move or delete the folder.
+2. Type `chrome://extensions` in the address bar (`edge://extensions` in Edge).
+3. Turn on **Developer mode**.
+4. Press **Load unpacked** and select the `extension` folder inside this repository.
+5. Press the puzzle icon in the toolbar and pin the extension.
 
-1. `chrome://extensions` sayfasında eklentinin kartındaki **Kaldır** düğmesine bas.
-2. Eski klasörü sil, yeni sürümün zip dosyasını aç.
-3. **Paketlenmemiş öğe yükle** düğmesine bas ve yeni klasörün içindeki `extension` klasörünü seç.
-4. Eklentinin sayfasını açıp **Kütüphaneyi oku** düğmesine bas.
+Chrome may show a warning at startup about extensions loaded in developer mode; the extension keeps working.
+
+### Updating to a new version (Chrome and Edge)
+
+1. On `chrome://extensions`, press **Remove** on the extension's card.
+2. Delete the old folder and unpack the new version's zip file.
+3. Press **Load unpacked** and select the `extension` folder inside the new folder.
+4. Open the extension's page and press **Read my library**.
 
 ### Firefox
 
-1. Adres çubuğuna `about:debugging#/runtime/this-firefox` yaz.
-2. **Geçici eklenti yükle** (Load Temporary Add-on) düğmesine bas ve `extension/manifest.json` dosyasını seç.
+1. Type `about:debugging#/runtime/this-firefox` in the address bar.
+2. Press **Load Temporary Add-on** and select the file `extension/manifest.json`.
 
-Firefox bu yolla yüklenen eklentiyi kapanırken kaldırır. Kalıcı kurulum için eklentinin Mozilla tarafından imzalanması gerekir; bunun için gereken kimlik `manifest.json` içinde hazırdır.
+Firefox removes an extension loaded this way when it closes. A permanent installation needs the extension to be signed by Mozilla; the ID this requires is already in `manifest.json`.
 
-Eklenti Firefox'ta henüz çalıştırılarak denenmedi; Mozilla'nın denetim aracından (`web-ext lint`) hatasız geçtiği doğrulandı.
+The extension has not been run in Firefox yet; it passes Mozilla's own checker (`web-ext lint`) without errors.
 
-## Kullanım
+## Usage
 
-1. Araç çubuğundaki eklenti simgesine bas. Eklentinin sayfası açılır.
-2. **Kütüphaneyi oku** düğmesine bas. Epic'e bu tarayıcıda giriş yapmadıysan Epic'in giriş sayfası açılır; giriş yapınca okuma kendiliğinden sürer.
-3. Sekmelerle gruplar arasında geç, **Oyun ara** kutusuyla ara.
-4. Yeni oyun aldığında **Güncelle** düğmesine bas.
+1. Press the extension's icon in the toolbar. The extension's page opens.
+2. Press **Read my library**. If you are not signed in to Epic in this browser, Epic's sign-in page opens; reading continues by itself once you are signed in.
+3. Move between the groups with the tabs, and search with the **Search games** box.
+4. Press **Refresh** when you get new games.
 
-Okuma, sipariş sayısına göre bir dakika kadar sürebilir.
+Reading can take up to a minute, depending on the number of orders.
 
-İmleci bir kartın üzerinde tutunca alınma tarihi, satın alınan oyun ve eklentilerde ödenen tutar da görünür (indirim, kupon ve ödül bakiyesi düşülmüş hâliyle).
+Hovering over a card shows the date you got it and, for games and add-ons you bought, the amount paid (after discounts, coupons and rewards balance).
 
-**Aylık özet** düğmesi, oyunları alındıkları aya göre döken bir tablo açar: her ay kaç oyun satın alındığı, kaçını Epic'in bedava verdiği, kaçının zaten ücretsiz olduğu ve o ay satın alınan oyunlara ödenen tutar. Tablo yalnızca oyunları kapsar, eklentiler dahil değildir; hiç oyun alınmayan aylar tabloda yer almaz. **Oyunlara dön** düğmesi oyun listesine geri götürür.
+The **Monthly summary** button opens a table of your games by the month you got them: how many you bought, how many Epic gave away, how many are always free, and what you paid for the games bought that month. The table covers games only, not add-ons; months without any games are left out. **Back to games** returns to the list.
 
-Karta tıklayınca oyunun sayfası Epic Games Launcher'da açılır (Windows ve macOS). Tarayıcı, uygulamayı açmadan önce onay sorar. Epic'in Launcher yayımlamadığı sistemlerde (Linux gibi) mağazanın web sayfası açılır.
+Clicking a card opens the game's page in the Epic Games Launcher (Windows and macOS). The browser asks for confirmation before it opens the application. On systems Epic does not publish the Launcher for (such as Linux), the store's web page opens instead.
 
-## Gruplar nasıl belirlenir
+The page starts in your browser's language: Turkish in a Turkish browser, English in every other. The link at the top right (**Türkçe** / **English**) switches between the two, and the choice is remembered.
 
-Epic, sipariş kaydında her ürünün ödenen tutarını değil **liste fiyatını** tutar; indirimleri ise siparişin yanına ayrıca yazar. Bedava dağıtılan bir oyunun kaydında fiyat sıfır değildir: fiyatın tamamı kadar bir mağaza indirimi vardır. Eklenti bu yüzden fiyata değil, fiyattan mağaza indirimi düşülünce geriye ödenecek bir şey kalıp kalmadığına bakar.
+## How the groups are decided
 
-| Grup | Kural |
+In an order record, Epic keeps each item's **list price**, not the amount paid; discounts are written separately, next to the order. The record of a game that was given away does not have a price of zero: it has a store discount as large as the price. So the extension does not look at the price, but at whether anything is left to pay once the store's discount is taken off.
+
+| Group | Rule |
 | --- | --- |
-| Satın aldıklarım | Ürünün fiyatı var ve mağaza indirimi düşülünce siparişte ödenecek bir tutar kalıyor. Bu tutarın kartla, kuponla ya da ödül bakiyesiyle ödenmesi fark etmez. |
-| Epic'in bedava verdikleri | Ürünün fiyatı var ve mağaza indirimi siparişin tamamını karşılıyor. Alındığı sırada fiyatı sıfır olup bugün mağazada ücretli satılan oyunlar da buradadır. |
-| Zaten ücretsiz olanlar | Alındığı sırada fiyatı sıfır; mağazadaki normal fiyatı da sıfır ya da bilinmiyor. |
-| Satın aldığım eklentiler | Oyun değil oyun eklentisi olan (DLC, yükseltme, oyun içi para ve paketler, müzik albümü gibi ekstralar) ve en az bir kez satın alınmış ürünler. Birden çok kez alınan ürün tek kart olarak görünür; kaç kez alındığı ve toplam ödenen tutar kartın üzerine gelince yazar. |
+| Games I bought | The item has a price, and after the store's discount there is something left to pay on the order. It makes no difference whether that amount was paid by card, with a coupon or with rewards balance. |
+| Given away by Epic | The item has a price, and the store's discount covers the whole order. Games whose price was zero when you got them but that are sold at a price in the store today are here too. |
+| Always free | The price was zero when you got it, and the regular price in the store is zero as well, or is not known. |
+| Add-ons I bought | Items that are not games but add-ons (DLC, upgrades, in-game currency and packs, extras such as soundtracks) and that were bought at least once. An item bought several times is shown as one card; hovering over it tells how many times it was bought and what was paid in total. |
 
-Listeye girmeyenler:
+Not listed:
 
-- Para ödemeden alınan oyun eklentileri (bedava dağıtılan ya da zaten ücretsiz olanlar)
-- Demolar ve oyun olmayan uygulamalar
-- İade edilen alımlar (iadeden sonra yeniden alınan ya da bedava verilen oyun son durumuna göre listelenir)
-- Unreal Engine pazaryerinden alınan içerikler
-- Başkasına hediye olarak alınan oyunlar
+- Add-ons you got without paying (given away, or always free)
+- Demos, and applications that are not games
+- Refunded purchases (a game bought or claimed again after a refund is listed by its latest state)
+- Content from the Unreal Engine marketplace
+- Games bought as a gift for someone else
 
-Mağazanın artık listelemediği bir kayıt oyun sayılır ve sipariş kaydına göre yerleştirilir. Üç durumda oyun değil oyun eklentisi sayılır: birden çok kez satın alınmışsa (oyun içi para gibi), mağazanın listelediği başka adlı bir oyunla aynı ad alanındaysa (o oyunun içeriğidir) ya da Fortnite içi alımsa. Unreal Engine içeriği hiçbir gruba girmez.
+A record the store no longer lists is counted as a game and placed by its order record. In three cases it is counted as an add-on instead: when it was bought more than once (like in-game currency), when it shares a namespace with a differently named game that the store does list (it is that game's content), or when it is a purchase inside Fortnite. Unreal Engine content goes into no group.
 
-## Bilinen sınırlar
+## Known limits
 
-- Eklenti, Epic'in belgelenmemiş iki adresini kullanır. Epic bunları değiştirirse eklentinin güncellenmesi gerekir.
-- Eklenti yalnızca satın alma geçmişini okur. Epic, kodla eklenenleri ("Kod kullanımları") ve hediye gelenleri ("Hediyeler") ayrı listelerde tutar; bunlar görünmez.
-- Satın alma kaydı olmadan kütüphaneye giren oyunlar da görünmez. Örnek: bedava bir oyun eklentisi (DLC) alınırken kendiliğinden eklenen ücretsiz bir oyun.
-- Bir oyuna "yükseltme" (upgrade) satın alarak sahip olduysan Epic bu alımı oyun eklentisi olarak kaydeder. Oyun "Satın aldıklarım"da değil, yükseltme "Satın aldığım eklentiler"de görünür.
-- Epic indirimi ürün başına değil sipariş başına kaydeder. Tek siparişte birden çok ürün alındıysa ve ödenecek bir tutar kaldıysa o siparişteki fiyatlı her oyun satın alınmış sayılır: bedava dağıtılan bir oyunu ücretli ürünlerle aynı sepette aldıysan o da "Satın aldıklarım"da görünür. Böyle siparişlerde, indirim uygulanmışsa oyunun kartında ödenen tutar gösterilmez.
-- Alındığı sırada fiyatı sıfır olan bir oyun sonradan mağazadan kaldırıldıysa bugünkü fiyatı öğrenilemez; oyun "Zaten ücretsiz olanlar"da görünür.
-- Aylık özetteki tutar, indirimli bir sepette başka ürünlerle birlikte alınan oyunlarda bir hesaptır: Epic böyle siparişlerde yalnızca toplamı kaydeder, eklenti oyunun payını liste fiyatına oranlayarak bulur. Sepetteki ürünlerin hepsi satın alınmış oyunsa ayın toplamı yine kesindir; değilse tutarın başında "≈" işareti görünür.
-- Paket (bundle) alımları tek kayıt olarak görünür; paketin içindeki oyunlar ayrı ayrı listelenmez ve aramada çıkmaz.
-- Windows ve macOS'ta kartlar Epic Games Launcher'da açılır. Launcher kurulu değilse tıklama bir şey yapmaz.
-- Eklenti, Epic'in kendi başlatıcısında (launcher) hiçbir şeyi değiştirmez; ayrım yalnızca eklentinin sayfasında görünür.
+- The extension uses two undocumented Epic addresses. If Epic changes them, the extension will need an update.
+- The extension reads the purchase history only. Epic keeps what was added with a code ("Code redemptions") and what was received as a gift ("Gifts") in separate lists; these do not appear.
+- Games that entered the library without a purchase record do not appear either. Example: a free game that is added by itself when a free add-on (DLC) is claimed.
+- If you came to own a game by buying an "upgrade", Epic records that purchase as an add-on. The game does not appear under "Games I bought"; the upgrade appears under "Add-ons I bought".
+- Epic records a discount per order, not per item. When several items were bought in one order and something was left to pay, every priced game in that order counts as bought: a game that was being given away, if taken in the same basket as paid items, appears under "Games I bought" too. For such orders, if a discount was applied, the game's card does not show an amount paid.
+- If a game whose price was zero when you got it has since been removed from the store, today's price cannot be found out; the game appears under "Always free".
+- In the monthly summary, the amount for a game bought in a discounted basket together with other items is a calculation: Epic records only the total of such an order, and the extension works out the game's share in proportion to list prices. If everything in the basket is a bought game, the month's total is still exact; otherwise the amount is marked with "≈".
+- A bundle purchase appears as one record; the games inside the bundle are not listed separately and are not found by search.
+- On Windows and macOS, cards open in the Epic Games Launcher. If the Launcher is not installed, clicking does nothing.
+- The extension changes nothing in Epic's own launcher; the grouping is visible only on the extension's page.
+- The grouping rules were checked with a single account, whose orders are in Turkish lira. Orders from other regions may be recorded differently (how tax is written, for example); if a group looks wrong, open an issue.
 
-## Gizlilik ve izinler
+## Privacy and permissions
 
-- Eklenti, tarayıcıda zaten açık olan Epic oturumunu kullanır. Şifreni görmez ve istemez.
-- Hesabında hiçbir şeyi değiştirmez; yalnızca okur.
-- Okuduklarını tarayıcının eklenti deposunda, bu bilgisayarda saklar; başka bir sunucuya göndermez. İzleme ya da istatistik kodu yoktur.
-- Yalnızca şu adreslerle konuşur:
-  - `accounts.epicgames.com`: satın alma geçmişi
-  - `store.epicgames.com`: oyunların adı, türü, normal fiyatı ve kapak görseli adresi
-  - Kapak görselleri, Epic kataloğunun verdiği adreslerden yüklenir.
+- The extension uses the Epic session that is already open in your browser. It never sees your password and never asks for it.
+- It changes nothing in your account; it only reads.
+- It keeps what it reads in the browser's extension storage, on this computer; it sends nothing to any other server. There is no tracking or statistics code.
+- It talks to these addresses only:
+  - `accounts.epicgames.com`: purchase history
+  - `store.epicgames.com`: each game's name, type, regular price and the address of its cover image
+  - Cover images are loaded from the addresses the Epic catalogue gives.
 
-İstediği izinler:
+Permissions it asks for:
 
-| İzin | Neden |
+| Permission | Why |
 | --- | --- |
-| `epicgames.com` sitelerine erişim | Satın alma geçmişini ve oyun bilgilerini okumak için. Epic bu adresleri alt alan adları arasında taşıdığı için tek tek değil, hepsi istenir. |
-| `storage` | Listeyi bu bilgisayarda saklamak için. |
-| `scripting` | Epic doğrudan gelen isteği reddederse aynı isteği açık bir Epic sekmesinden yapmak için. |
+| Access to `epicgames.com` sites | To read the purchase history and the game details. Epic moves these addresses between subdomains, so access is asked for all of them rather than one by one. |
+| `storage` | To keep the list on this computer. |
+| `scripting` | To make the same request from an open Epic tab when Epic refuses a direct one. |
 
-## Sorun giderme
+## Troubleshooting
 
-**"Epic'e giriş yapılmadı"**: Aynı tarayıcıda Epic Games hesabına giriş yap, sonra **Yeniden dene** düğmesine bas.
+**"Not signed in to Epic"**: Sign in to your Epic Games account in the same browser, then press **Try again**.
 
-**"Epic sitelerine erişim izni yok"**: **Yeniden dene** düğmesine bas ve tarayıcının sorduğu izni onayla.
+**"No permission to access Epic's sites"**: Press **Try again** and approve the permission the browser asks for.
 
-**"Satın alma geçmişi okunamadı"**: Epic'e giriş yaptığından ve internet bağlantının çalıştığından emin olup yeniden dene. Sorun sürerse **Tanılama dosyası indir** bağlantısıyla dosyayı indir ve bir hata kaydı (issue) açıp ekle.
+**"The purchase history could not be read"**: Make sure you are signed in to Epic and that your internet connection works, then try again. If the problem continues, download the file with the **Download diagnostics file** link, open an issue and attach it.
 
-**Kapak görselleri eksik ya da mağaza bilgisi uyarısı çıkıyor**: `store.epicgames.com` adresini bir kez açıp sayfanın yüklenmesini bekle, sonra **Güncelle** düğmesine bas.
+**Covers are missing, or a notice about store details appears**: Open `store.epicgames.com` once, wait for the page to load, then press **Refresh**.
 
-**Bir oyun yanlış grupta**: Oyunun adını ve hangi grupta olması gerektiğini yazarak bir hata kaydı aç; tanılama dosyasını da ekle.
+**A game is in the wrong group**: Open an issue with the game's name and the group it should be in; attach the diagnostics file too.
 
-Tanılama dosyası son güncellemenin nasıl geçtiğini anlatır: hangi yolun çalıştığını, kaç kayıt okunduğunu ve Epic'in gönderdiği alan adlarını. İçinde oyun adı, sipariş numarası, tutar ya da hesap bilgisi yoktur.
+The diagnostics file describes how the last refresh went: which route worked, how many records were read, and the field names Epic sent. It holds no game titles, order numbers, amounts or account details.
 
-## Sürüm notları
+## Release notes
+
+**1.5.0**
+
+- The extension's page is now available in English as well as Turkish. It starts in the browser's language, and the link at the top right switches it.
+- English README.
 
 **1.4.0**
 
-- Yeni görünüm: "Aylık özet". Oyunların alındıkları aya göre sayısı ve satın alınanlara ödenen tutar.
+- New view: "Monthly summary". The number of games by the month you got them, and the amount paid for the ones you bought.
 
 **1.3.0**
 
-- Karta tıklayınca oyunun sayfası web sitesinde değil, Epic Games Launcher'da açılır (Windows ve macOS).
+- Clicking a card opens the game's page in the Epic Games Launcher instead of on the website (Windows and macOS).
 
 **1.2.0**
 
-- Yeni sekme: "Satın aldığım eklentiler". Para ödenerek alınan oyun eklentileri (DLC, yükseltme, oyun içi paketler) burada listelenir.
+- New tab: "Add-ons I bought". Add-ons that were paid for (DLC, upgrades, in-game packs) are listed here.
 
 **1.1.0**
 
-- Gruplama düzeltildi. 1.0.0, sipariş kaydındaki liste fiyatını ödenen tutar sandığı için bedava dağıtılan oyunları "Satın aldıklarım"da gösteriyordu. Ayrım artık fiyat ile mağaza indiriminin farkına göre yapılıyor.
-- Ödenen tutar; indirim, kupon ve ödül bakiyesi düşülmüş hâliyle gösteriliyor.
-- Unreal Engine pazaryeri siparişleri ve başkasına hediye alınan oyunlar listeye girmiyor.
+- Grouping fixed. 1.0.0 took the list price on the order record for the amount paid, and so showed games that were given away under "Games I bought". The distinction is now made by the difference between the price and the store's discount.
+- The amount paid is shown after discounts, coupons and rewards balance.
+- Orders from the Unreal Engine marketplace and games bought as gifts for others are not listed.
 
 **1.0.0**
 
-- İlk sürüm.
+- First version.
 
-## Geliştirme
+## Development
 
-Derleme adımı ve bağımlılık yoktur; `extension` klasörü olduğu gibi yüklenir.
+There is no build step and there are no dependencies; the `extension` folder is loaded as it is.
 
 ```
 extension/
   manifest.json
-  popup/      araç çubuğu düğmesi: kütüphane sayfasını açar
-  library/    kütüphane sayfası (HTML, CSS, JS)
+  _locales/   the extension's description, in English and Turkish
+  popup/      the toolbar button: opens the library page
+  library/    the library page (HTML, CSS, JS)
   lib/
-    epic-client.js   Epic'e yapılan istekler (sayfada ve Epic sekmesinde aynı dosya)
-    collector.js     Epic sekmesinde çalışan parça
-    tab-runner.js    Epic sekmesini açar, giriş akışını bekler, işi çalıştırır
-    sync.js          bir güncellemenin tamamı
-    model.js         siparişlerden grupları çıkaran saf mantık
-    storage.js, format.js, strings.js, diagnostics.js, browser.js
-tests/        birim testleri
+    epic-client.js   requests to Epic (the same file on the page and in the Epic tab)
+    collector.js     the part that runs in the Epic tab
+    tab-runner.js    opens the Epic tab, waits for sign-in, runs the job
+    sync.js          one whole refresh
+    model.js         the pure logic that works out the groups from the orders
+    strings.js       every word the page shows, in Turkish and English
+    i18n.js          which language the page speaks
+    storage.js, format.js, diagnostics.js, browser.js
+tests/        unit tests
 ```
 
-Testler Node.js 20 ya da üstüyle çalışır:
+The tests run with Node.js 20 or later:
 
 ```
 cd epic-kutuphane-ayirici
 npm test
 ```
 
-## Lisans
+## License
 
 [MIT](LICENSE)
 
-Bu proje Epic Games tarafından geliştirilmemiş, desteklenmemiş ya da onaylanmamıştır. "Epic Games" ve "Epic Games Store" adları sahiplerine aittir.
+This project is not developed, supported or endorsed by Epic Games. "Epic Games" and "Epic Games Store" are the property of their owners.

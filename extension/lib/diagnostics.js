@@ -7,6 +7,7 @@
  * something looks wrong.
  */
 import { EXTENSION_VERSION } from './browser.js';
+import { TEXT } from './strings.js';
 
 export function buildDiagnostics(lastRefresh) {
   return {
@@ -15,7 +16,7 @@ export function buildDiagnostics(lastRefresh) {
     createdAt: new Date().toISOString(),
     browser: navigator.userAgent,
     language: navigator.language,
-    note: 'Bu dosyada oyun adı, sipariş numarası, tutar ya da hesap bilgisi yoktur.',
+    note: TEXT.diagnostics.note,
     lastRefresh: lastRefresh ?? null,
   };
 }
@@ -25,7 +26,8 @@ export function downloadDiagnostics(lastRefresh) {
   const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = `epic-kutuphane-ayirici-tanilama-${new Date().toISOString().slice(0, 10)}.json`;
+  const day = new Date().toISOString().slice(0, 10);
+  link.download = `epic-kutuphane-ayirici-${TEXT.diagnostics.fileName}-${day}.json`;
   document.body.append(link);
   link.click();
   link.remove();

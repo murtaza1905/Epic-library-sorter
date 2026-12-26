@@ -1,8 +1,8 @@
 {
   "name": "epic-kutuphane-ayirici",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
-  "description": "Epic Games kütüphanesindeki oyunları satın alınanlar, Epic'in bedava verdikleri ve zaten ücretsiz olanlar olarak ayıran tarayıcı eklentisi.",
+  "description": "Browser extension that sorts an Epic Games library into games you bought, games Epic gave away and games that are always free.",
   "license": "MIT",
   "type": "module",
   "scripts": {

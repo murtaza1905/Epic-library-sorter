@@ -1,27 +1,49 @@
 /*
  * Epic Kütüphane Ayırıcı — dates, amounts, counts and image addresses.
+ *
+ * Dates, amounts and counts are written the way the page's language writes
+ * them; `useFormats` changes the language.
  */
 
-const LOCALE = 'tr-TR';
+// A Turkish date is all figures. An English one names the month, because
+// 03/04 is March to some readers and April to others.
+const DATE_STYLES = {
+  tr: { day: '2-digit', month: '2-digit', year: 'numeric' },
+  en: { day: 'numeric', month: 'short', year: 'numeric' },
+};
+const TIME_STYLE = { hour: '2-digit', minute: '2-digit' };
 
-const DATE = new Intl.DateTimeFormat(LOCALE, { day: '2-digit', month: '2-digit', year: 'numeric' });
-const DATE_TIME = new Intl.DateTimeFormat(LOCALE, {
-  day: '2-digit',
-  month: '2-digit',
-  year: 'numeric',
-  hour: '2-digit',
-  minute: '2-digit',
-});
-const COUNT = new Intl.NumberFormat(LOCALE);
+function createFormats(language, locale) {
+  const dateStyle = DATE_STYLES[language] ?? DATE_STYLES.en;
+  return {
+    locale,
+    date: new Intl.DateTimeFormat(locale, dateStyle),
+    dateTime: new Intl.DateTimeFormat(locale, { ...dateStyle, ...TIME_STYLE }),
+    count: new Intl.NumberFormat(locale),
+    month: new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }),
+    shortMonth: new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric' }),
+  };
+}
+
+let formats = createFormats('tr', 'tr-TR');
+
+/**
+ * From here on, dates, amounts and counts are written for `language`
+ * ('tr' or 'en'), with the conventions of `locale` (such as 'en-GB').
+ */
+export function useFormats(language, locale) {
+  formats = createFormats(language, locale);
+}
 
 const isTimestamp = (value) => Number.isFinite(value) && value > 0;
 
-export const formatDate = (timestamp) => (isTimestamp(timestamp) ? DATE.format(timestamp) : '');
+export const formatDate = (timestamp) =>
+  isTimestamp(timestamp) ? formats.date.format(timestamp) : '';
 
 export const formatDateTime = (timestamp) =>
-  isTimestamp(timestamp) ? DATE_TIME.format(timestamp) : '';
+  isTimestamp(timestamp) ? formats.dateTime.format(timestamp) : '';
 
-export const formatCount = (value) => COUNT.format(value);
+export const formatCount = (value) => formats.count.format(value);
 
 /**
  * @param {number} amount    as Epic reports it
@@ -31,12 +53,12 @@ export const formatCount = (value) => COUNT.format(value);
 export function formatMoney(amount, currency, minorUnits = true) {
   if (!Number.isFinite(amount)) return '';
   try {
-    const formatter = new Intl.NumberFormat(LOCALE, { style: 'currency', currency });
+    const formatter = new Intl.NumberFormat(formats.locale, { style: 'currency', currency });
     const digits = formatter.resolvedOptions().maximumFractionDigits;
     return formatter.format(minorUnits ? amount / 10 ** digits : amount);
   } catch {
     // Unknown or missing currency code.
-    const value = (minorUnits ? amount / 100 : amount).toLocaleString(LOCALE, {
+    const value = (minorUnits ? amount / 100 : amount).toLocaleString(formats.locale, {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });
@@ -44,14 +66,14 @@ export function formatMoney(amount, currency, minorUnits = true) {
   }
 }
 
-/** `Haziran 2024` for the month key `2024-06`, or `Haz 2024` when `short`. */
+/**
+ * The name of the month with the key `2024-06`: `Haziran 2024` or
+ * `June 2024`, and `Haz 2024` or `Jun 2024` when `short`.
+ */
 export function formatMonth(key, short = false) {
   const [year, month] = String(key).split('-').map(Number);
   if (!Number.isInteger(year) || !Number.isInteger(month)) return '';
-  return new Intl.DateTimeFormat(LOCALE, {
-    month: short ? 'short' : 'long',
-    year: 'numeric',
-  }).format(new Date(year, month - 1, 1));
+  return (short ? formats.shortMonth : formats.month).format(new Date(year, month - 1, 1));
 }
 
 /**

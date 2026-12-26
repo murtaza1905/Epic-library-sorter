@@ -14,12 +14,15 @@ import {
   launcherUrl,
   storeUrl,
 } from '../lib/format.js';
+import { LANGUAGES, LANGUAGE_NAMES, browserLanguage, useLanguage } from '../lib/i18n.js';
 import { GROUPS, filterEntries, summarizeByMonth } from '../lib/model.js';
 import {
   loadDiagnostics,
+  loadLanguage,
   loadLibrary,
   loadOffers,
   saveDiagnostics,
+  saveLanguage,
   saveLibrary,
   saveOffers,
 } from '../lib/storage.js';
@@ -38,6 +41,7 @@ const ui = {
   view: byId('view'),
   search: byId('search'),
   refresh: byId('refresh'),
+  language: byId('language'),
   progress: byId('progress'),
   progressText: byId('progress-text'),
   progressBar: byId('progress-bar'),
@@ -50,6 +54,7 @@ const ui = {
   welcome: byId('welcome'),
   start: byId('start'),
   library: byId('library'),
+  dividers: byId('dividers'),
   tabs: [...document.querySelectorAll('.divider')],
   panel: byId('shelf-panel'),
   note: byId('group-note'),
@@ -65,15 +70,64 @@ const ui = {
 };
 
 const state = {
+  language: LANGUAGES[0],
   library: null,
   view: 'shelves', // 'shelves' | 'summary'
   group: GROUPS[0],
   query: '',
   busy: false,
+  step: null, // the stage of a refresh that the progress line last showed
   alert: null, // 'signIn' | 'failed' | 'permission' | null
   notSaved: false,
   lastRefresh: null,
 };
+
+/* ---------------------------------------------------------------------- */
+/* Language                                                                */
+/* ---------------------------------------------------------------------- */
+
+const otherLanguage = () => LANGUAGES.find((language) => language !== state.language);
+
+const textAt = (path) => path.split('.').reduce((entry, key) => entry?.[key], TEXT);
+
+/** Writes the page's fixed labels in the language in use. */
+function renderLabels() {
+  document.documentElement.lang = state.language;
+  for (const element of document.querySelectorAll('[data-text]')) {
+    element.textContent = textAt(element.dataset.text) ?? '';
+  }
+  ui.search.placeholder = TEXT.search;
+  ui.search.setAttribute('aria-label', TEXT.search);
+  ui.dividers.setAttribute('aria-label', TEXT.groupsLabel);
+
+  // The way to the other language is written in that language, so that
+  // someone who cannot read this one still finds it.
+  ui.language.textContent = LANGUAGE_NAMES[otherLanguage()];
+  ui.language.lang = otherLanguage();
+}
+
+function setLanguage(language) {
+  state.language = useLanguage(language);
+  renderLabels();
+}
+
+let ordered = { entries: null, language: '', result: [] };
+
+/** The library's entries in the alphabetical order of the language in use. */
+function entriesInOrder() {
+  const { entries } = state.library;
+  if (ordered.entries !== entries || ordered.language !== state.language) {
+    const collator = new Intl.Collator(state.language, { sensitivity: 'base', numeric: true });
+    ordered = {
+      entries,
+      language: state.language,
+      result: [...entries].sort(
+        (a, b) => collator.compare(a.title, b.title) || (a.at ?? 0) - (b.at ?? 0)
+      ),
+    };
+  }
+  return ordered.result;
+}
 
 /* ---------------------------------------------------------------------- */
 /* Cards                                                                   */
@@ -81,7 +135,7 @@ const state = {
 
 function initialOf(title) {
   const first = [...title].find((character) => /[\p{L}\p{N}]/u.test(character));
-  return first ? first.toLocaleUpperCase('tr') : '?';
+  return first ? first.toLocaleUpperCase(state.language) : '?';
 }
 
 function createInitial(title) {
@@ -171,10 +225,7 @@ function renderDividers() {
     const count = filterEntries(state.library.entries, group, state.query).length;
     tab.querySelector('.divider__count').textContent = formatCount(count);
     tab.setAttribute('aria-selected', String(selected));
-    tab.setAttribute(
-      'aria-label',
-      TEXT.tabLabel(TEXT.groups[group].label, count, TEXT.groups[group].unit)
-    );
+    tab.setAttribute('aria-label', TEXT.tabLabel(group, count));
     tab.tabIndex = selected ? 0 : -1;
   }
 }
@@ -200,7 +251,7 @@ function renderNotices() {
 }
 
 function renderShelf() {
-  const entries = filterEntries(state.library.entries, state.group, state.query);
+  const entries = filterEntries(entriesInOrder(), state.group, state.query);
   const query = state.query.trim();
 
   ui.panel.setAttribute('aria-labelledby', `tab-${state.group}`);
@@ -208,8 +259,9 @@ function renderShelf() {
   renderNotices();
 
   ui.shelf.replaceChildren(...entries.map(createCard));
-  const { unit } = TEXT.groups[state.group];
-  ui.empty.textContent = query ? TEXT.empty.search(query, unit) : TEXT.empty.group(unit);
+  ui.empty.textContent = query
+    ? TEXT.empty.search(state.group, query)
+    : TEXT.empty.group(state.group);
   ui.empty.hidden = entries.length > 0;
 }
 
@@ -346,6 +398,7 @@ function setProgress(message, fraction) {
 }
 
 function showStep(step) {
+  state.step = step;
   if (step.step === 'orders') {
     const count = step.orders ?? 0;
     // Epic's "total" is trusted only while it makes sense as a total.
@@ -481,6 +534,13 @@ function bind() {
     state.view = state.view === 'summary' ? 'shelves' : 'summary';
     render();
   });
+  ui.language.addEventListener('click', () => {
+    setLanguage(otherLanguage());
+    // Not being able to keep the choice only means choosing again next time.
+    saveLanguage(state.language).catch(() => {});
+    if (state.busy && state.step) showStep(state.step);
+    render();
+  });
 
   for (const tab of ui.tabs) {
     tab.addEventListener('click', () => selectGroup(tab.dataset.group));
@@ -504,8 +564,15 @@ function bind() {
 
 async function start() {
   bind();
-  state.library = await loadLibrary().catch(() => null);
-  state.lastRefresh = await loadDiagnostics().catch(() => null);
+  const [language, library, lastRefresh] = await Promise.all([
+    loadLanguage().catch(() => null),
+    loadLibrary().catch(() => null),
+    loadDiagnostics().catch(() => null),
+  ]);
+  // A language chosen by hand stays; otherwise the browser's own decides.
+  setLanguage(LANGUAGES.includes(language) ? language : browserLanguage());
+  state.library = library;
+  state.lastRefresh = lastRefresh;
   render();
 }
 

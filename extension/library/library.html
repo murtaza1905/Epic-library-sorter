@@ -10,20 +10,18 @@
   </head>
   <body>
     <div class="page">
+      <!-- The words on this page come from lib/strings.js, in the language in
+           use: an element with data-text is filled with the entry it names. -->
       <header class="masthead">
-        <h1 class="masthead__title">Epic Kütüphane Ayırıcı</h1>
-        <div id="tools" class="masthead__tools" hidden>
-          <button id="view" class="button button--quiet" type="button">Aylık özet</button>
-          <input
-            id="search"
-            class="field"
-            type="search"
-            placeholder="Oyun ara"
-            aria-label="Oyun ara"
-            autocomplete="off"
-            spellcheck="false"
-          />
-          <button id="refresh" class="button" type="button">Güncelle</button>
+        <h1 class="masthead__title" lang="tr">Epic Kütüphane Ayırıcı</h1>
+        <div class="masthead__side">
+          <div id="tools" class="masthead__tools" hidden>
+            <button id="view" class="button button--quiet" type="button"></button>
+            <input id="search" class="field" type="search" autocomplete="off" spellcheck="false" />
+            <button id="refresh" class="button" type="button"></button>
+          </div>
+          <!-- Leads to the other language, and is labelled in it. -->
+          <button id="language" class="textlink" type="button"></button>
         </div>
       </header>
 
@@ -38,38 +36,39 @@
         <h2 id="alert-title" class="alert__title"></h2>
         <p id="alert-body" class="alert__body"></p>
         <div class="alert__actions">
-          <button id="alert-retry" class="button" type="button">Yeniden dene</button>
+          <button
+            id="alert-retry"
+            class="button"
+            type="button"
+            data-text="alerts.retry"
+          ></button>
           <a
             id="alert-sign-in"
             class="button button--quiet"
             target="_blank"
             rel="noopener noreferrer"
+            data-text="alerts.signInLink"
             hidden
-          >
-            Epic’e giriş yap
-          </a>
-          <button id="alert-diagnostics" class="button button--quiet" type="button" hidden>
-            Tanılama dosyası indir
-          </button>
+          ></a>
+          <button
+            id="alert-diagnostics"
+            class="button button--quiet"
+            type="button"
+            data-text="diagnostics.download"
+            hidden
+          ></button>
         </div>
       </section>
 
       <section id="welcome" class="welcome" hidden>
-        <h2 class="welcome__title">Kütüphane henüz okunmadı</h2>
-        <p class="welcome__text">
-          Bu tarayıcıda Epic Games hesabına giriş yaptıysan başlayabilirsin. Satın alma geçmişin
-          okunur ve oyunların üç gruba ayrılır: satın aldıkların, Epic’in bedava verdikleri ve
-          zaten ücretsiz olanlar. Satın aldığın eklentiler ayrı bir sekmede gösterilir.
-        </p>
-        <p class="welcome__text">
-          Giriş yapmadıysan Epic’in kendi giriş sayfası açılır. Şifren bu eklentiye hiçbir zaman
-          ulaşmaz; okunan bilgiler bu bilgisayarda kalır.
-        </p>
-        <button id="start" class="button" type="button">Kütüphaneyi oku</button>
+        <h2 class="welcome__title" data-text="welcome.title"></h2>
+        <p class="welcome__text" data-text="welcome.about"></p>
+        <p class="welcome__text" data-text="welcome.privacy"></p>
+        <button id="start" class="button" type="button" data-text="welcome.start"></button>
       </section>
 
       <div id="library" hidden>
-        <div class="dividers" role="tablist" aria-label="Gruplar">
+        <div id="dividers" class="dividers" role="tablist">
           <button
             id="tab-paid"
             class="divider"
@@ -80,7 +79,7 @@
             aria-selected="true"
           >
             <span class="divider__count"></span>
-            <span class="divider__label">Satın aldıklarım</span>
+            <span class="divider__label" data-text="groups.paid.label"></span>
           </button>
           <button
             id="tab-gift"
@@ -93,7 +92,7 @@
             tabindex="-1"
           >
             <span class="divider__count"></span>
-            <span class="divider__label">Epic’in bedava verdikleri</span>
+            <span class="divider__label" data-text="groups.gift.label"></span>
           </button>
           <button
             id="tab-free"
@@ -106,7 +105,7 @@
             tabindex="-1"
           >
             <span class="divider__count"></span>
-            <span class="divider__label">Zaten ücretsiz olanlar</span>
+            <span class="divider__label" data-text="groups.free.label"></span>
           </button>
           <button
             id="tab-addon"
@@ -119,7 +118,7 @@
             tabindex="-1"
           >
             <span class="divider__count"></span>
-            <span class="divider__label">Satın aldığım eklentiler</span>
+            <span class="divider__label" data-text="groups.addon.label"></span>
           </button>
         </div>
 
@@ -132,19 +131,16 @@
       </div>
 
       <section id="summary" class="panel summary" hidden aria-labelledby="summary-title">
-        <h2 id="summary-title" class="summary__title">Aylık özet</h2>
-        <p class="panel__note">
-          Oyunların, alındıkları aya göre dökümü. Ödenen tutar yalnızca satın aldığın oyunları
-          kapsar; eklentiler dahil değildir.
-        </p>
+        <h2 id="summary-title" class="summary__title" data-text="summary.open"></h2>
+        <p class="panel__note" data-text="summary.note"></p>
         <table class="ledger">
           <thead>
             <tr>
-              <th scope="col">Ay</th>
-              <th scope="col" class="ledger__figure">Satın aldıklarım</th>
-              <th scope="col" class="ledger__figure">Epic’in bedava verdikleri</th>
-              <th scope="col" class="ledger__figure">Zaten ücretsiz olanlar</th>
-              <th scope="col" class="ledger__figure">Ödenen tutar</th>
+              <th scope="col" data-text="summary.month"></th>
+              <th scope="col" class="ledger__figure" data-text="groups.paid.label"></th>
+              <th scope="col" class="ledger__figure" data-text="groups.gift.label"></th>
+              <th scope="col" class="ledger__figure" data-text="groups.free.label"></th>
+              <th scope="col" class="ledger__figure" data-text="summary.money"></th>
             </tr>
           </thead>
           <tbody id="summary-rows"></tbody>
@@ -155,10 +151,14 @@
 
       <footer class="colophon">
         <span id="synced" hidden></span>
-        <button id="diagnostics" class="textlink" type="button" hidden>
-          Tanılama dosyası indir
-        </button>
-        <span>Epic Games ile bağlantılı değildir.</span>
+        <button
+          id="diagnostics"
+          class="textlink"
+          type="button"
+          data-text="diagnostics.download"
+          hidden
+        ></button>
+        <span data-text="footer.unaffiliated"></span>
       </footer>
     </div>
 
