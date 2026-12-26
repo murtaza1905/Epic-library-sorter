@@ -1,0 +1,11 @@
+{
+  "name": "epic-kutuphane-ayirici",
+  "version": "1.4.0",
+  "private": true,
+  "description": "Epic Games kütüphanesindeki oyunları satın alınanlar, Epic'in bedava verdikleri ve zaten ücretsiz olanlar olarak ayıran tarayıcı eklentisi.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

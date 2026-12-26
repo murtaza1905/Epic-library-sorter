@@ -1,0 +1,622 @@
+/*
+ * Epic Kütüphane Ayırıcı — page styles.
+ *
+ * The page is a ledger of what was bought and what was given: pale ledger
+ * paper, ink, serif figures, and index dividers that carry the counts: three
+ * for games, and one set apart for add-ons. Cover art is the only colour
+ * that is not ink or paper.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  --paper: #eef2ec;
+  --surface: #fbfcfa;
+  --ink: #16201b;
+  --ink-soft: #55645b;
+  --rule: #c5d0c7;
+  --frame: #16201b;
+  --accent: #1f5a43;
+  --accent-ink: #ffffff;
+  --signal: #9a6200;
+
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0f1512;
+    --surface: #18211c;
+    --ink: #e6ede7;
+    --ink-soft: #94a59b;
+    --rule: #2b3830;
+    --frame: #55675c;
+    --accent: #86d3aa;
+    --accent-ink: #0c1a13;
+    --signal: #e0b15a;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 15px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 32px clamp(16px, 4vw, 48px) 40px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Masthead ------------------------------------------------------------ */
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.masthead__title {
+  margin: 0;
+  font: 600 1.7rem/1.15 var(--serif);
+  letter-spacing: -0.005em;
+}
+
+.masthead__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.field {
+  width: min(280px, 62vw);
+  padding: 9px 12px;
+  color: var(--ink);
+  font: inherit;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+
+.field::placeholder {
+  color: var(--ink-soft);
+}
+
+.field:focus-visible {
+  border-color: var(--ink);
+  outline-offset: 0;
+}
+
+.button {
+  display: inline-block;
+  padding: 9px 16px;
+  color: var(--accent-ink);
+  font: inherit;
+  font-weight: 600;
+  line-height: inherit;
+  text-decoration: none;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.button--quiet {
+  color: var(--ink);
+  background: transparent;
+  border-color: var(--rule);
+}
+
+.textlink {
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Progress ------------------------------------------------------------ */
+
+.progress {
+  margin-top: 24px;
+}
+
+.progress__text {
+  margin: 0 0 8px;
+}
+
+.progress__track {
+  height: 3px;
+  overflow: hidden;
+  background: var(--rule);
+}
+
+.progress__bar {
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.25s ease-out;
+}
+
+.progress--open .progress__bar {
+  width: 32%;
+  transition: none;
+  animation: sweep 1.3s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(320%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress__bar {
+    transition: none;
+  }
+
+  .progress--open .progress__bar {
+    width: 100%;
+    opacity: 0.45;
+    animation: none;
+  }
+}
+
+/* Alert and welcome --------------------------------------------------- */
+
+.alert,
+.welcome {
+  max-width: 68ch;
+  margin-top: 28px;
+  padding: 22px 24px 24px;
+  background: var(--surface);
+  border: 1px solid var(--frame);
+}
+
+.alert {
+  border-left: 5px solid var(--signal);
+}
+
+.alert__title,
+.welcome__title {
+  margin: 0 0 10px;
+  font: 600 1.35rem/1.2 var(--serif);
+}
+
+.alert__body,
+.welcome__text {
+  margin: 0 0 12px;
+}
+
+.alert__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.welcome .button {
+  margin-top: 6px;
+}
+
+/* Index dividers ------------------------------------------------------ */
+
+.dividers {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  margin-top: 32px;
+}
+
+.divider {
+  /* A column, so that a divider stretched to its neighbours' height keeps
+     its figure at the top instead of centring it. */
+  display: flex;
+  flex: 0 1 270px;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px 18px 12px 16px;
+  color: var(--ink-soft);
+  font: inherit;
+  text-align: left;
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  cursor: pointer;
+}
+
+.divider:hover {
+  color: var(--ink);
+}
+
+.divider[aria-selected='true'] {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -1px;
+  padding-bottom: 17px;
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--frame);
+}
+
+/* Add-ons are not games: their divider stands apart from the other three. */
+.divider--apart {
+  margin-left: auto;
+}
+
+.divider__count {
+  display: block;
+  font: 500 2.3rem/1 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.divider__label {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.92rem;
+  line-height: 1.25;
+}
+
+/* Shelf --------------------------------------------------------------- */
+
+.panel {
+  min-height: 46vh;
+  padding: 22px 22px 30px;
+  background: var(--surface);
+  border: 1px solid var(--frame);
+}
+
+.panel:focus-visible {
+  outline-offset: -4px;
+}
+
+.panel__note {
+  margin: 0 0 20px;
+  color: var(--ink-soft);
+}
+
+.panel__empty {
+  margin: 0;
+  padding: 40px 0;
+}
+
+.notices {
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.notices li {
+  max-width: 78ch;
+  margin-bottom: 8px;
+  padding-left: 12px;
+  border-left: 3px solid var(--signal);
+}
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 24px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.game {
+  min-width: 0;
+}
+
+.game__body {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.game__cover {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+.game__cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A game without cover art gets its initial, like the spine of a ledger. */
+.game__initial {
+  color: var(--ink-soft);
+  font: 500 3.2rem/1 var(--serif);
+}
+
+.game__title {
+  display: -webkit-box;
+  margin-top: 8px;
+  overflow: hidden;
+  font-size: 0.87rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+a.game__body:hover .game__cover,
+a.game__body:focus-visible .game__cover {
+  border-color: var(--frame);
+}
+
+a.game__body:hover .game__title,
+a.game__body:focus-visible .game__title {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a.game__body:focus-visible {
+  outline-offset: 4px;
+}
+
+/* Monthly summary ------------------------------------------------------ */
+
+/* A page of the ledger: one line a month, figures in columns. */
+.summary {
+  margin-top: 28px;
+}
+
+.summary__title {
+  margin: 0 0 6px;
+  font: 600 1.25rem/1.2 var(--serif);
+}
+
+/* Borders are kept apart so that the lines which stay in view while the
+   table scrolls (the headings and the total) take their rules with them. */
+.ledger {
+  width: 100%;
+  max-width: 920px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.ledger th,
+.ledger td {
+  padding: 7px 0 7px 18px;
+  text-align: left;
+  vertical-align: baseline;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ledger th:first-child {
+  padding-left: 0;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.ledger thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-bottom: 9px;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  font-weight: 400;
+  line-height: 1.25;
+  vertical-align: bottom;
+  background: var(--surface);
+  border-bottom: 1px solid var(--frame);
+}
+
+.ledger .ledger__figure {
+  width: 17%;
+  text-align: right;
+}
+
+.ledger td.ledger__figure {
+  font-family: var(--serif);
+  font-size: 1.04rem;
+  white-space: nowrap;
+}
+
+/* Nothing that month: a faint dash. Only the dash is faint, not the rule
+   under it. */
+.ledger td.ledger__figure--none {
+  color: color-mix(in srgb, var(--ink-soft) 55%, transparent);
+}
+
+/* Under the last month of a year. */
+.ledger__row--year-end th,
+.ledger__row--year-end td {
+  border-bottom-color: var(--frame);
+}
+
+/* The total draws its own rule above. */
+.ledger tbody tr:last-child th,
+.ledger tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* A long table is read with the total in sight: it stays at the foot of
+   the window until the table's own end comes into view. */
+.ledger__total th,
+.ledger__total td {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  font-weight: 600;
+  background: var(--surface);
+  border-top: 2px solid var(--frame);
+  border-bottom: 0;
+}
+
+.ledger .ledger__total th {
+  font-weight: 600;
+}
+
+.summary__footnotes {
+  max-width: 78ch;
+  margin: 18px 0 0;
+  padding: 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  list-style: none;
+}
+
+.summary__footnotes li + li {
+  margin-top: 6px;
+}
+
+/* Colophon ------------------------------------------------------------ */
+
+.colophon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  margin-top: 26px;
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+}
+
+/* Windows too narrow for four dividers side by side at full width ------ */
+
+/* Labels start to wrap here; equal heights keep the row even. */
+@media (max-width: 1120px) {
+  .dividers {
+    align-items: stretch;
+  }
+}
+
+/* Narrow windows ------------------------------------------------------ */
+
+@media (max-width: 640px) {
+  .page {
+    padding-top: 22px;
+  }
+
+  .masthead__title {
+    font-size: 1.4rem;
+  }
+
+  .masthead__tools,
+  .field {
+    width: 100%;
+  }
+
+  .field {
+    flex: 1 1 0;
+  }
+
+  .dividers {
+    gap: 3px;
+  }
+
+  .divider,
+  .divider[aria-selected='true'] {
+    flex: 1 1 0;
+    padding: 10px 8px;
+  }
+
+  .divider--apart {
+    margin-left: 0;
+  }
+
+  .divider__count {
+    font-size: 1.6rem;
+  }
+
+  .divider__label {
+    font-size: 0.78rem;
+  }
+
+  .panel {
+    padding: 16px 14px 24px;
+  }
+
+  .summary {
+    margin-top: 20px;
+  }
+
+  /* Five columns in a narrow window: let each take only what it needs. */
+  .ledger th,
+  .ledger td {
+    padding-left: 8px;
+  }
+
+  .ledger tbody th,
+  .ledger tfoot th {
+    font-size: 0.88rem;
+  }
+
+  /* The month's short name takes the place of the long one. */
+  .ledger__month {
+    display: none;
+  }
+
+  .ledger th[data-short]::before {
+    content: attr(data-short);
+  }
+
+  .ledger thead th {
+    font-size: 0.72rem;
+  }
+
+  .ledger .ledger__figure {
+    width: auto;
+  }
+
+  .ledger td.ledger__figure {
+    font-size: 0.92rem;
+  }
+
+  .shelf {
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 18px 12px;
+  }
+}

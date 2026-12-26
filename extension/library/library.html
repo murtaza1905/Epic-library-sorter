@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Epic Kütüphane Ayırıcı</title>
+    <link rel="icon" href="../icons/icon-32.png" />
+    <link rel="stylesheet" href="library.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <h1 class="masthead__title">Epic Kütüphane Ayırıcı</h1>
+        <div id="tools" class="masthead__tools" hidden>
+          <button id="view" class="button button--quiet" type="button">Aylık özet</button>
+          <input
+            id="search"
+            class="field"
+            type="search"
+            placeholder="Oyun ara"
+            aria-label="Oyun ara"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="refresh" class="button" type="button">Güncelle</button>
+        </div>
+      </header>
+
+      <section id="progress" class="progress" hidden>
+        <p id="progress-text" class="progress__text" role="status"></p>
+        <div class="progress__track" aria-hidden="true">
+          <div id="progress-bar" class="progress__bar"></div>
+        </div>
+      </section>
+
+      <section id="alert" class="alert" role="alert" hidden>
+        <h2 id="alert-title" class="alert__title"></h2>
+        <p id="alert-body" class="alert__body"></p>
+        <div class="alert__actions">
+          <button id="alert-retry" class="button" type="button">Yeniden dene</button>
+          <a
+            id="alert-sign-in"
+            class="button button--quiet"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+          >
+            Epic’e giriş yap
+          </a>
+          <button id="alert-diagnostics" class="button button--quiet" type="button" hidden>
+            Tanılama dosyası indir
+          </button>
+        </div>
+      </section>
+
+      <section id="welcome" class="welcome" hidden>
+        <h2 class="welcome__title">Kütüphane henüz okunmadı</h2>
+        <p class="welcome__text">
+          Bu tarayıcıda Epic Games hesabına giriş yaptıysan başlayabilirsin. Satın alma geçmişin
+          okunur ve oyunların üç gruba ayrılır: satın aldıkların, Epic’in bedava verdikleri ve
+          zaten ücretsiz olanlar. Satın aldığın eklentiler ayrı bir sekmede gösterilir.
+        </p>
+        <p class="welcome__text">
+          Giriş yapmadıysan Epic’in kendi giriş sayfası açılır. Şifren bu eklentiye hiçbir zaman
+          ulaşmaz; okunan bilgiler bu bilgisayarda kalır.
+        </p>
+        <button id="start" class="button" type="button">Kütüphaneyi oku</button>
+      </section>
+
+      <div id="library" hidden>
+        <div class="dividers" role="tablist" aria-label="Gruplar">
+          <button
+            id="tab-paid"
+            class="divider"
+            type="button"
+            role="tab"
+            data-group="paid"
+            aria-controls="shelf-panel"
+            aria-selected="true"
+          >
+            <span class="divider__count"></span>
+            <span class="divider__label">Satın aldıklarım</span>
+          </button>
+          <button
+            id="tab-gift"
+            class="divider"
+            type="button"
+            role="tab"
+            data-group="gift"
+            aria-controls="shelf-panel"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            <span class="divider__count"></span>
+            <span class="divider__label">Epic’in bedava verdikleri</span>
+          </button>
+          <button
+            id="tab-free"
+            class="divider"
+            type="button"
+            role="tab"
+            data-group="free"
+            aria-controls="shelf-panel"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            <span class="divider__count"></span>
+            <span class="divider__label">Zaten ücretsiz olanlar</span>
+          </button>
+          <button
+            id="tab-addon"
+            class="divider divider--apart"
+            type="button"
+            role="tab"
+            data-group="addon"
+            aria-controls="shelf-panel"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            <span class="divider__count"></span>
+            <span class="divider__label">Satın aldığım eklentiler</span>
+          </button>
+        </div>
+
+        <main id="shelf-panel" class="panel" role="tabpanel" aria-labelledby="tab-paid">
+          <p id="group-note" class="panel__note"></p>
+          <ul id="notices" class="notices" hidden></ul>
+          <ul id="shelf" class="shelf"></ul>
+          <p id="shelf-empty" class="panel__empty" hidden></p>
+        </main>
+      </div>
+
+      <section id="summary" class="panel summary" hidden aria-labelledby="summary-title">
+        <h2 id="summary-title" class="summary__title">Aylık özet</h2>
+        <p class="panel__note">
+          Oyunların, alındıkları aya göre dökümü. Ödenen tutar yalnızca satın aldığın oyunları
+          kapsar; eklentiler dahil değildir.
+        </p>
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th scope="col">Ay</th>
+              <th scope="col" class="ledger__figure">Satın aldıklarım</th>
+              <th scope="col" class="ledger__figure">Epic’in bedava verdikleri</th>
+              <th scope="col" class="ledger__figure">Zaten ücretsiz olanlar</th>
+              <th scope="col" class="ledger__figure">Ödenen tutar</th>
+            </tr>
+          </thead>
+          <tbody id="summary-rows"></tbody>
+          <tfoot id="summary-total"></tfoot>
+        </table>
+        <ul id="summary-footnotes" class="summary__footnotes" hidden></ul>
+      </section>
+
+      <footer class="colophon">
+        <span id="synced" hidden></span>
+        <button id="diagnostics" class="textlink" type="button" hidden>
+          Tanılama dosyası indir
+        </button>
+        <span>Epic Games ile bağlantılı değildir.</span>
+      </footer>
+    </div>
+
+    <script src="../lib/epic-client.js"></script>
+    <script type="module" src="library.js"></script>
+  </body>
+</html>
